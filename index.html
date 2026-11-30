@@ -115,7 +115,7 @@ svg.arrows path { fill: none; stroke-width: 1.5; opacity: .75; }
 <div class="wrap">
   <div class="top">
     <h1>EEZ RollupX Roadmap <span>· strawmap view</span></h1>
-    <div class="upd">updated 26 Nov 2026 · from the <a href="https://github.com/orgs/eez-association/projects/1/views/1">project board</a></div>
+    <div class="upd">updated 30 Nov 2026 · from the <a href="https://github.com/orgs/eez-association/projects/1/views/1">project board</a></div>
   </div>
 
   <div class="scroller">
@@ -152,14 +152,14 @@ svg.arrows path { fill: none; stroke-width: 1.5; opacity: .75; }
         <li><b>placement:</b> by status and priority; dashed boxes have no priority, so their column is a proposal</li>
         <li><b>arrows:</b> throughlines between related cards, not hard dependencies</li>
         <li><b>milestones:</b> the six eez-rollupx-pm tracking issues, placed in the row they close out</li>
-        <li><b>NEW:</b> #181, #184 and #186 are open in eez-rollupX but not on the board yet; their placement is a proposal</li>
+        <li><b>NEW:</b> #181, #184, #186 and #194 are open in eez-rollupX but not on the board yet; their placement is a proposal</li>
         <li><b>owners:</b> only core#61 has an assignee</li>
       </ul>
     </div>
   </div>
 
   <details class="shipped">
-    <summary>16 shipped cards (#136–149 are sub-issues of #135, plus #158 and #191)</summary>
+    <summary>17 shipped cards (#136–149 are sub-issues of #135, plus #151, #158 and #191)</summary>
     <ul id="shippedList"></ul>
   </details>
 </div>
@@ -189,7 +189,8 @@ const bands = [
       now: [I("11", "settlement stalls", "Investigate remaining cross-chain settlement stalls", RX+11, "P1", "", "?")],
       next: [I("85", "nested-call + follower replay", "Qualify remaining nested-call and follower replay support", RX+85, "P2", "", "L"),
              I("17", "constructor cross-chain calls", "Detect constructor cross-chain calls before forwarding deployments", RX+17, "P2", "BUG", "L"),
-             I("19", "top-level source revert policy", "Decide inclusion policy for top-level cross-chain source reverts", RX+19, "P2", "", "M")] } },
+             I("19", "top-level source revert policy", "Decide inclusion policy for top-level cross-chain source reverts", RX+19, "P2", "", "M"),
+             I("194", "real root update on L1→L2 entries", "Successful L1→L2 entries must carry their real root update, even when predicted to revert · not on the board", RX+194, "NT", "NEW", "")] } },
     { label: "ordering & fees", cells: {
       later: [I("12", "FIFO vs fee-based ordering", "Research FIFO versus fee-based cross-chain transaction ordering", RX+12, "P3", "", "?"),
               I("172", "fair batch fees + rebates", "Research fair cross-chain batch fees, user rebates and future-batch subsidies", RX+172, "NT"),
@@ -203,10 +204,11 @@ const bands = [
     { label: "provers", cells: {
       shipped: [I("149", "multi-prover quorum", "Design and implement multi-prover quorum support · done (PR #180, M-of-N attestation)", RX+149, "DONE", "FEAT", "L"),
                 I("191", "configurable prover-stream limit", "Make the Composer prover stream’s in-flight operation limit configurable · done (PR #192)", RX+191, "DONE", "", "")],
+      now: [I("193", "adversarial review: prover quorum", "Adversarial review of prover validation and quorum handling · in progress", RX+193, "NT", "", "", { wipdot: true })],
       later: [I("175", "prover in hardware TEE", "Run the RollupX prover in a hardware-backed TEE", RX+175, "NT")],
       star: [I("pm3", "ZisK prover integration", "Research ZisK prover integration with EEZ", PM+3, "STAR", "", "", { sub: "pm#3 · research" })] } },
     { label: "access & DoS", cells: {
-      now: [I("151", "authenticate Composer–prover", "Authenticate Composer–prover control access", RX+151, "P1", "", "?")],
+      shipped: [I("151", "authenticate Composer–prover", "Authenticate Composer–prover control access · done (PR #195)", RX+151, "DONE", "", "?")],
       next: [I("177", "DoS risks + node resource limits", "Assess denial-of-service risks and node resource protections", RX+177, "NT")] } },
     { label: "audit", cells: {
       star: [I("pm4", "core-protocol contract audit", "Track the eez-core-protocol smart contract audit", PM+4, "STAR", "", "", { sub: "pm#4 · security" })] } },
@@ -219,9 +221,9 @@ const bands = [
       next: [I("150", "structured config files", "Add structured configuration files with deployment compatibility", RX+150, "P2", "FEAT", "L")],
       star: [I("pm5", "deprecate first mainnet deployment", "Deprecate the first EEZ mainnet deployment", PM+5, "STAR", "", "", { sub: "pm#5 · operations" })] } },
     { label: "composers", cells: {
-      next: [I("169", "multiple composers per deployment", "Support and test multiple composers for one RollupX deployment", RX+169, "NT")] } },
+      now: [I("169", "multiple composers per deployment", "Support and test multiple composers for one RollupX deployment · in progress", RX+169, "NT", "", "", { wipdot: true })] } },
     { label: "testing", cells: {
-      now: [I("152", "randomized queue/recovery models", "Add randomized queue/recovery models and fault coverage · in progress (PR #185)", RX+152, "P2", "", "L", { wipdot: true })] } },
+      now: [I("152", "randomized queue/recovery models", "Add randomized queue/recovery models and fault coverage · in progress (PR #185 merged, work continues)", RX+152, "P2", "", "L", { wipdot: true })] } },
   ]},
   { name: "Spec & ecosystem", sub: "backports, spec, docs", h: 32, rows: [
     { label: "rollup0 backports", cells: {
@@ -244,7 +246,7 @@ const bands = [
 const links = [
   ["done", "135"], ["135", "133"], ["135", "178"],
   ["120", "130"], ["120", "81"], ["11", "85"],
-  ["149", "175"], ["175", "pm3"],
+  ["149", "193"], ["149", "175"], ["175", "pm3"],
   ["170", "pm2"], ["174", "pm2"], ["176", "pm6"], ["150", "pm5"],
 ];
 
@@ -263,6 +265,7 @@ const shipped = [
   [147, "Determine whether the source tracing probe adds target coverage"],
   [148, "Characterize streaming deadlines for a defined workload"],
   [149, "Design and implement multi-prover quorum support"],
+  [151, "Authenticate Composer–prover control access"],
   [158, "Upgrade Reth to 2.11.0"],
   [191, "Make the Composer prover stream’s in-flight operation limit configurable"],
 ];
