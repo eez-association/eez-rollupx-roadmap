@@ -115,7 +115,7 @@ svg.arrows path { fill: none; stroke-width: 1.5; opacity: .75; }
 <div class="wrap">
   <div class="top">
     <h1>EEZ RollupX Roadmap <span>· strawmap view</span></h1>
-    <div class="upd">updated 30 Nov 2026 · from the <a href="https://github.com/orgs/eez-association/projects/1/views/1">project board</a></div>
+    <div class="upd">updated 10 Dec 2026 · from the <a href="https://github.com/orgs/eez-association/projects/1/views/1">project board</a></div>
   </div>
 
   <div class="scroller">
@@ -152,14 +152,14 @@ svg.arrows path { fill: none; stroke-width: 1.5; opacity: .75; }
         <li><b>placement:</b> by status and priority; dashed boxes have no priority, so their column is a proposal</li>
         <li><b>arrows:</b> throughlines between related cards, not hard dependencies</li>
         <li><b>milestones:</b> the six eez-rollupx-pm tracking issues, placed in the row they close out</li>
-        <li><b>NEW:</b> #181, #184, #186 and #194 are open in eez-rollupX but not on the board yet; their placement is a proposal</li>
+        <li><b>NEW:</b> #181, #184, #186, #194, #196 and #197 are open in eez-rollupX but not on the board yet; their placement is a proposal. #200 was fixed and closed without reaching the board</li>
         <li><b>owners:</b> only core#61 has an assignee</li>
       </ul>
     </div>
   </div>
 
   <details class="shipped">
-    <summary>17 shipped cards (#136–149 are sub-issues of #135, plus #151, #158 and #191)</summary>
+    <summary>18 shipped cards (#136–149 are sub-issues of #135, plus #151, #158, #191 and #200)</summary>
     <ul id="shippedList"></ul>
   </details>
 </div>
@@ -186,6 +186,7 @@ const bands = [
       next: [I("18", "reject oversized txs before tracing", "Reject oversized transactions before tracing using source-chain limits", RX+18, "P2", "BUG", "M"),
              I("20", "L2→L1 simulation gas cap", "Limit L2-to-L1 target simulation to 16,777,216 gas", RX+20, "P2", "", "S")] } },
     { label: "settlement", cells: {
+      shipped: [I("200", "unblock stalled L2→L1 queue", "RollupX L2 composer: queue stops making progress while one attempt stays awaiting_evidence · done (PR #201) · not on the board", RX+200, "DONE", "NEW", "")],
       now: [I("11", "settlement stalls", "Investigate remaining cross-chain settlement stalls", RX+11, "P1", "", "?")],
       next: [I("85", "nested-call + follower replay", "Qualify remaining nested-call and follower replay support", RX+85, "P2", "", "L"),
              I("17", "constructor cross-chain calls", "Detect constructor cross-chain calls before forwarding deployments", RX+17, "P2", "BUG", "L"),
@@ -216,9 +217,11 @@ const bands = [
   { name: "Operations", sub: "node, deploys, composers", h: 150, rows: [
     { label: "node", cells: {
       shipped: [I("158", "Reth 2.11.0 upgrade", "Upgrade Reth to 2.11.0 · done (PR #179)", RX+158, "DONE", "", "L")],
-      later: [I("114", "simpler snapshot cleanup (optional)", "Optional: simplify snapshot cleanup for the current Sync block model", RX+114, "P3", "", "M")] } },
+      later: [I("114", "simpler snapshot cleanup (optional)", "Optional: simplify snapshot cleanup for the current Sync block model", RX+114, "P3", "", "M"),
+              I("196", "bootstrap past blob retention", "New Composers cannot bootstrap from L1 past the ~15-day blob retention window · not on the board", RX+196, "NT", "NEW", "")] } },
     { label: "deploys", cells: {
-      next: [I("150", "structured config files", "Add structured configuration files with deployment compatibility", RX+150, "P2", "FEAT", "L")],
+      next: [I("150", "structured config files", "Add structured configuration files with deployment compatibility", RX+150, "P2", "FEAT", "L"),
+             I("197", "prover roster startup exit", "Composer with an EEZ_PROVERS roster exits at startup while its embedded L1 is behind the registry deploy block · not on the board", RX+197, "NT", "NEW", "")],
       star: [I("pm5", "deprecate first mainnet deployment", "Deprecate the first EEZ mainnet deployment", PM+5, "STAR", "", "", { sub: "pm#5 · operations" })] } },
     { label: "composers", cells: {
       now: [I("169", "multiple composers per deployment", "Support and test multiple composers for one RollupX deployment · in progress", RX+169, "NT", "", "", { wipdot: true })] } },
@@ -268,6 +271,7 @@ const shipped = [
   [151, "Authenticate Composer–prover control access"],
   [158, "Upgrade Reth to 2.11.0"],
   [191, "Make the Composer prover stream’s in-flight operation limit configurable"],
+  [200, "Unblock the L2→L1 queue when one attempt stays awaiting_evidence"],
 ];
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
