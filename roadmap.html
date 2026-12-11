@@ -102,13 +102,23 @@ svg.arrows path { fill: none; stroke-width: 1.5; opacity: .75; }
   .scroller { display: none; }
   #list { display: block; }
 }
+.top .right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.theme { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-family: var(--mono); font-size: 11px; }
+.theme button { appearance: none; border: 0; background: transparent; color: var(--muted); font: inherit; padding: 3px 9px; cursor: pointer; }
+.theme button + button { border-left: 1px solid var(--line); }
+.theme button[aria-pressed="true"] { background: var(--panel); color: var(--fg); font-weight: 600; }
+.theme button:focus-visible { outline: 2px solid var(--muted); outline-offset: -2px; }
 @media (prefers-reduced-motion: reduce) { .box { transition: none; } }
 </style>
+<script>try { const t = localStorage.getItem("roadmap-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 
 <div class="wrap">
   <div class="top">
     <h1>EEZ RollupX Roadmap <span>· strawmap view</span></h1>
-    <div class="upd">updated 10 Dec 2026 · from the <a href="https://github.com/orgs/eez-association/projects/1/views/1">project board</a></div>
+    <div class="right">
+      <div class="upd">updated 10 Dec 2026 · from the <a href="https://github.com/orgs/eez-association/projects/1/views/1">project board</a></div>
+      <div class="theme" role="group" aria-label="Colour theme"><button type="button" data-set="light">☀ light</button><button type="button" data-set="dark">☾ night</button></div>
+    </div>
   </div>
 
   <div class="scroller">
@@ -321,5 +331,18 @@ function draw() {
 draw();
 if (document.fonts) document.fonts.ready.then(draw);
 try { new ResizeObserver(draw).observe(map); } catch (e) { window.addEventListener("resize", draw); }
-matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", draw);
+const mq = matchMedia("(prefers-color-scheme: dark)");
+const themeBtns = document.querySelectorAll(".theme button");
+function syncTheme() {
+  const cur = document.documentElement.dataset.theme || (mq.matches ? "dark" : "light");
+  themeBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.set === cur)));
+  draw();
+}
+themeBtns.forEach(b => b.addEventListener("click", () => {
+  document.documentElement.dataset.theme = b.dataset.set;
+  try { localStorage.setItem("roadmap-theme", b.dataset.set); } catch (e) {}
+  syncTheme();
+}));
+mq.addEventListener?.("change", syncTheme);
+syncTheme();
 </script>
